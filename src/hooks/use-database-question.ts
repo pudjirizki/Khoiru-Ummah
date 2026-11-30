@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
+import { v4 as uuidv4 } from 'uuid';
 // supabase
 import { supabase } from '/src/supabase';
 import { subscribeToTableChanges } from '/src/supabase/realtime';
@@ -200,9 +201,11 @@ export const useDatabaseQuestion = (): UseDatabaseQuestionInterface => {
   // CREATE QUESTION
   const createQuestion = useCallback(async (payload: PayloadCreateQuestionInterface) => {
     try {
+      const id = uuidv4();
       const { data, error } = await supabase
         .from('questions')
         .insert({
+          id,
           criteria_id: payload.criteriaId,
           order: payload.order,
           text: payload.text,

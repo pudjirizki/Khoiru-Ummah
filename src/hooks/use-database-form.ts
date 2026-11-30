@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
+import { v4 as uuidv4 } from 'uuid';
 // supabase
 import { supabase } from '/src/supabase';
 import { subscribeToTableChanges } from '/src/supabase/realtime';
@@ -223,9 +224,11 @@ export const useDatabaseForm = (): UseDatabaseFormInterface => {
   // CREATE FORM
   const createForm = useCallback(async (payload: PayloadCreateFormInterface) => {
     try {
+      const id = uuidv4();
       const { data, error } = await supabase
         .from('forms')
         .insert({
+          id,
           created_by: payload.createdBy,
           title: payload.title,
           class: payload.class,
